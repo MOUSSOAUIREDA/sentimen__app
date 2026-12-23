@@ -23,7 +23,7 @@ LLM_API_KEY = os.getenv("LLM_API_KEY", "ollama")
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen2.5:3b")
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.1"))
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "640"))
-LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "90"))
+LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "240"))
 
 EMB_MODEL = os.getenv("EMB_MODEL", "ibm-granite/granite-embedding-107m-multilingual")
 CHROMA_DIR = _chemin(os.getenv("CHROMA_DIR", "data/chroma"))

@@ -12,7 +12,7 @@ class RagAnswer(BaseModel):
     """Le JSON que le modèle de langage doit produire."""
 
     reponse: str = Field(min_length=1)
-    citations: list[Citation] = Field(default_factory=list)
+    citations: list[Citation] = Field(description="Au moins une citation si hors_corpus est false ; [] sinon")
     hors_corpus: bool = Field(description="Vrai si les passages ne permettent pas de répondre")
     confiance: float = Field(ge=0, le=1)
 
