@@ -1,0 +1,61 @@
+# Le paquet (TP6), puis les outils de qualité (TP4).
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentiment-app"
+description = "Analyse de sentiment des avis clients : modèle, API, interface et commande"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = [
+    "fastapi>=0.115,<0.116",
+    "uvicorn>=0.30,<0.31",
+    "pydantic>=2.9,<3",
+    "scikit-learn>=1.5,<1.6",   # un modèle ne se relit qu'avec la version qui l'a produit
+    "joblib>=1.4,<2",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.39,<1.40", "httpx>=0.27,<0.28", "pandas>=2.2,<2.3"]
+
+[project.scripts]
+sentiment = "sentiment_app.cli:main"
+
+[tool.setuptools]
+# rag et llm accompagnent l'API, qui expose les routes du TP7
+packages = ["sentiment_app", "api", "ui", "rag", "llm"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sentiment_app.__version__" }
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+# E4, E7, E9, F : erreurs probables ; I : ordre des imports ; B : constructions à risque
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fichiers fournis par le kit du TP6, gardés tels quels
+"appliquer_tp6.py" = ["E741", "I001"]
+"tests/test_tp6_conformite.py" = ["E741", "I001"]
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["joblib", "joblib.*", "sklearn", "sklearn.*", "pandas", "pandas.*", "uvicorn", "uvicorn.*",
+          "chromadb", "chromadb.*", "sentence_transformers"]
+ignore_missing_imports = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_also = ["if __name__ == .__main__.:"]

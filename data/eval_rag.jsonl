@@ -1,0 +1,17 @@
+{"question": "Quelle commande télécharge le modèle de langage ?", "attendu": "ollama pull qwen2.5:3b"}
+{"question": "Pourquoi faut-il --vider après le retrait d'un document ?", "attendu": "n'en supprime jamais"}
+{"question": "Quelle est la différence entre une image et un conteneur ?", "attendu": "modèle en lecture seule"}
+{"question": "Pourquoi uvicorn écoute-t-il sur 0.0.0.0 dans le conteneur ?", "attendu": "0.0.0.0"}
+{"question": "À quoi sert le jeu d'or du TP4 ?", "attendu": "jeu d'or"}
+{"question": "Quel verdict l'API renvoie-t-elle quand la confiance est sous le seuil ?", "attendu": "INDETERMINE"}
+{"question": "Pourquoi l'interface n'importe-t-elle jamais predict() ?", "attendu": "Elle n'importe jamais"}
+{"question": "Faut-il réentraîner le modèle quand on ajoute un document au corpus ?", "attendu": "Un RAG ne modifie pas le modèle"}
+{"question": "Quelles sont les trois barrières de l'abstention ?", "attendu": "Le seuil"}
+{"question": "Comment lancer le test de réception du TP6 ?", "attendu": "smoke_test.py"}
+{"question": "Quelle différence entre .venv et .env ?", "attendu": "est un dossier"}
+{"question": "Quelle est la capitale de l'Australie ?", "attendu": null}
+{"question": "Comment préparer une pâte à crêpes ?", "attendu": null}
+{"question": "Qui a gagné la Coupe du monde de football en 1998 ?", "attendu": null}
+{"question": "Quel temps fera-t-il demain à Casablanca ?", "attendu": null}
+{"question": "Comment configurer un cluster Kubernetes avec Helm ?", "attendu": null}
+{"question": "Quel est le prix d'un abonnement à Netflix ?", "attendu": null}

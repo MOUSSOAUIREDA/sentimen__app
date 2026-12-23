@@ -1,0 +1,11 @@
+text,label
+"Livraison rapide, produit conforme, je recommande",positive
+"Emballage soigné et notice claire",positive
+"Très satisfait de mon achat",positive
+"Le vendeur a répondu tout de suite",positive
+"Excellent rapport qualité prix",positive
+"Produit cassé à l'arrivée",negative
+"Aucune réponse du service client",negative
+"Commande jamais reçue",negative
+"Notice incompréhensible, pièces manquantes",negative
+"L'application plante à chaque ouverture",negative
